@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gridpulse"
+version = "0.1.0"
+description = "Smart-grid load analytics on synthetic data: generation, features, forecasting baselines, and anomaly detection (stdlib only)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Osameh Zabihizadeh" }]
+keywords = ["smart-grid", "load-forecasting", "time-series", "anomaly-detection", "synthetic-data"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+gridpulse = "gridpulse.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/OsamehCode"
+Author = "https://www.linkedin.com/in/osameh-zabihizadeh"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
